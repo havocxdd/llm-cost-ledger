@@ -1,5 +1,38 @@
 # LLM Cost Ledger
 
+Analyze LLM token usage and estimate provider-neutral costs from local JSONL with user-supplied prices.
+
+**Status:** alpha · MIT license · self-contained CLI
+
+[Quick demo](docs/demo.md) · [Report an issue](https://github.com/havocxdd/llm-cost-ledger/issues) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
+
+![Terminal demonstration; text version available in docs/demo.md](docs/demo.svg)
+
+## Install directly from GitHub
+
+With Git and Python installed, try the latest source without cloning manually:
+
+```bash
+python -m pip install "git+https://github.com/havocxdd/llm-cost-ledger.git"
+llm-cost-ledger --help
+```
+
+Prefer isolated CLI tools? If you already use pipx, run `pipx install "git+https://github.com/havocxdd/llm-cost-ledger.git"`.
+
+The project is not being advertised as a published PyPI package. For the included example files, clone the repository instead:
+
+```bash
+git clone https://github.com/havocxdd/llm-cost-ledger.git
+cd llm-cost-ledger
+python -m pip install .
+```
+
+## Who this is for
+
+- Compare known costs by project or model using exported usage records.
+- Detect usage with missing price information before relying on a budget report.
+
+
 A lightweight offline CLI for tracking and comparing LLM token usage across models, projects and dates. It uses rates you provide, avoiding hard-coded provider prices that become stale. No API keys, accounts, telemetry, or model calls.
 
 ## Install and run
@@ -41,3 +74,10 @@ Not a billing verifier: excludes subscriptions, discounts, taxes, tool calls, re
 `python -m pip install -e .` then `python -m unittest discover -s tests -v`.
 
 MIT license. Initial alpha. See CONTRIBUTING.md for ways to help.
+
+## Related tools
+
+- [agent-skill-lint](https://github.com/havocxdd/agent-skill-lint)
+- [webhook-fixture-kit](https://github.com/havocxdd/webhook-fixture-kit)
+
+[Find a beginner-friendly contribution](https://github.com/havocxdd/llm-cost-ledger/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or share a real reproducible use case.
